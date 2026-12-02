@@ -1,0 +1,224 @@
+:root {
+  --ink: #f1e7cf;
+  --ink-dim: #c9bc9c;
+  --panel: rgba(34, 28, 20, 0.86);
+  --panel-edge: rgba(201, 170, 110, 0.35);
+  --wood: #3b2e20;
+  --accent: #c9a86a;
+  --serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, 'Times New Roman', serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: #1d1a14;
+  color: var(--ink);
+  font-family: var(--serif);
+  touch-action: none;
+}
+
+#game,
+#game canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  touch-action: none;
+}
+
+/* Soft painterly vignette over the world. */
+#game::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(20, 14, 6, 0.42) 100%);
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+#hud > * {
+  pointer-events: auto;
+}
+
+.hud-top {
+  position: absolute;
+  top: calc(var(--safe-top) + 8px);
+  left: calc(var(--safe-left) + 12px);
+  right: calc(var(--safe-right) + 12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.hud-top > * {
+  pointer-events: auto;
+}
+
+.brand {
+  font-size: 15px;
+  letter-spacing: 0.32em;
+  color: var(--ink);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.7);
+  padding: 6px 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+}
+
+.hud-top-right {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  font-family: var(--serif);
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  min-width: 44px;
+  min-height: 36px;
+  padding: 6px 12px;
+}
+
+.btn:active {
+  background: var(--wood);
+}
+
+.inspect {
+  position: absolute;
+  left: calc(var(--safe-left) + 12px);
+  bottom: calc(var(--safe-bottom) + 12px);
+  min-width: 190px;
+  padding: 10px 14px 12px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 4px;
+  font-size: 13px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+  transition: opacity 0.15s ease;
+}
+
+.inspect.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inspect-title {
+  font-size: 16px;
+  color: var(--accent);
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+}
+
+.inspect-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--ink-dim);
+  line-height: 1.6;
+}
+
+.inspect-row span:last-child {
+  color: var(--ink);
+}
+
+.build-tag {
+  position: absolute;
+  right: calc(var(--safe-right) + 12px);
+  bottom: calc(var(--safe-bottom) + 8px);
+  font-size: 11px;
+  color: rgba(241, 231, 207, 0.6);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none !important;
+}
+
+#loading {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: radial-gradient(ellipse at center, #2b241a 0%, #15120d 100%);
+  transition: opacity 0.6s ease;
+  z-index: 10;
+}
+
+#loading.done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-title {
+  font-size: 28px;
+  letter-spacing: 0.4em;
+  padding-left: 0.4em;
+}
+
+.loading-sub {
+  font-size: 14px;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+.loading-bar {
+  width: 180px;
+  height: 3px;
+  background: rgba(241, 231, 207, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#loading-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.1s linear;
+}
+
+#rotate-hint {
+  display: none;
+}
+
+@media (orientation: portrait) {
+  #rotate-hint {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: #15120d;
+    font-size: 16px;
+    color: var(--ink-dim);
+  }
+  .rotate-icon {
+    font-size: 44px;
+    color: var(--accent);
+  }
+}
