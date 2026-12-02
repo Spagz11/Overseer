@@ -81,5 +81,5 @@ fixed ticks and can be tested headless. Rendering only reads from it.
 6. **Combat MVP** — wolves + bandit raid, raise levies, move/attack/retreat; save/load → **MVP playable**
 7. Iterate: art/lighting pass, regions, rival lords & wars, walls, trade, more chains, sound
 
-Note: the art-style decision (painterly 2.5D vs. low-poly 3D) must be made before milestone 2.
-If low-poly 3D is chosen, PixiJS is replaced with **Three.js**; the `sim/` layer is unaffected.
+Art style is decided: painterly 2.5D with PixiJS (see ART_DIRECTION.md). If it is
+ever switched to 3D, only `render/` is replaced (e.g. with Three.js); `sim/` is unaffected.

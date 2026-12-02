@@ -1,4 +1,4 @@
-# Overseer — Game Design Document (working title)
+# Overseer — Game Design Document
 
 > Status: **Pre-production / ideas.** Nothing here is final. Edit freely.
 
@@ -22,19 +22,28 @@ battles), *Banished* (survival pressure, generations), *Kingdoms and Castles*
 
 **Platform:** iPhone only, **landscape**, touch-first.
 
+**Realistic time scale:** one in-game year takes roughly 30–60 real minutes at 1×.
+Villagers live for decades, so a settlement's history spans many play sessions.
+
 ## 2. Design pillars
 
-1. **Invisible hand.** You give intentions (zones, buildings, jobs, policies, army
+1. **Realism and depth over arcade.** This is a long-form game meant to be played
+   for weeks, not minutes. Pacing is slow and deliberate. Decisions have lasting
+   consequences, logistics and seasons matter, and success comes from good
+   planning rather than fast tapping. No power-ups, combos or score chasing.
+   Systems interlock: a bad harvest leads to hunger, then weaker levies, then a
+   tempting target for raiders.
+2. **Invisible hand.** You give intentions (zones, buildings, jobs, policies, army
    orders), never direct commands to one villager. The people do the rest.
-2. **Survival first.** Food, firewood, shelter and health are a constant concern.
+3. **Survival first.** Food, firewood, shelter and health are a constant concern.
    Winter is a real threat.
-3. **A living population.** Every villager is simulated: age, family, needs, job,
+4. **A living population.** Every villager is simulated: age, family, needs, job,
    skills, mood. Zoom in and you can watch individual lives.
-4. **Organic growth.** Roads and plots follow terrain. Towns look hand-grown, not
+5. **Organic growth.** Roads and plots follow terrain. Towns look hand-grown, not
    grid-stamped.
-5. **War is rare but serious.** Peace is the norm. When war comes, the farmers and
+6. **War is rare but serious.** Peace is the norm. When war comes, the farmers and
    craftsmen are the ones who fight and die, and the economy feels it.
-6. **Built for the phone.** Short sessions, readable at small size, pauses cleanly,
+7. **Built for the phone.** Short sessions, readable at small size, pauses cleanly,
    saves constantly.
 
 ## 3. Core loop
@@ -152,7 +161,7 @@ other regions. Wars are fought over these.
   fertile soil, stone/clay/iron deposits, wildlife.
 - Day/night cycle, four seasons, weather (rain, fog, snow, storms).
 
-See §13 for art style options.
+Art direction, asset sources and the art request process are in [ART_DIRECTION.md](ART_DIRECTION.md).
 
 ## 10. Survival & events
 
@@ -186,17 +195,16 @@ migrants, merchant visits. Each threat should be preventable through good planni
 
 Armies of rival lords, regions, trade and walls come after the MVP is fun.
 
-## 13. Open questions
+## 13. Decisions log
 
-- **Name?** ("Overseer" is a placeholder.)
-- **Art style** — options for a Manor Lords–like mood in 2D:
-  1. *Painterly 2.5D (recommended)*: soft hand-painted look, muted colours, lighting
-     and shadow effects. Closest to the Manor Lords feel.
-  2. *Low-poly 3D rendered in the browser*: a real tilted 3D camera. Closer to the
-     look, but heavier on the phone and riskier.
-  3. *Stylized flat/minimal*: clean and very readable, but far from Manor Lords.
-  Art source is undecided: procedurally drawn by code, free (CC0) asset packs, or
-  custom/AI-generated art that you provide.
-- **Subtle unseen influence?** Should the Overseer have any hidden nudges (e.g.
-  inspiring a villager, small weather luck), or stay purely a planner? Default: purely a planner.
-- Sound/music for the MVP?
+- **Name:** Overseer.
+- **Art style:** painterly 2.5D (can be revisited later).
+- **Art sources:** free CC0/CC-BY packs, procedural generation, and AI art made
+  by the owner from prompts written for them.
+- **Tone:** realistic and long-form, not arcade.
+
+## 14. Open questions
+
+- **Subtle unseen influence?** Should the Overseer have any hidden nudges, or stay
+  purely a planner? Default: purely a planner.
+- Sound/music for the MVP? (Default: ambient nature sounds only.)

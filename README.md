@@ -1,10 +1,11 @@
-# Overseer (working title)
+# Overseer
 
 A medieval survival settlement builder for iPhone. You are an unseen overseer,
 never known to the people, who plans and guides a growing population as it
 builds, gathers, survives, and sometimes goes to war. Endless play.
 
 - 📜 Design: [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)
+- 🎨 Art direction: [docs/ART_DIRECTION.md](docs/ART_DIRECTION.md)
 - 🛠️ Tech plan: [docs/TECH_PLAN.md](docs/TECH_PLAN.md)
 
 **Status:** pre-production — design phase, no code yet.
