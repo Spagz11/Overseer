@@ -6,6 +6,7 @@ import { Camera } from './render/camera';
 import { TILE_PX } from './render/terrainPainter';
 import { WorldView } from './render/worldView';
 import { elevationMetres, generateTerrain, tileKind, type Terrain } from './sim/world/terrain';
+import { placeTrees } from './sim/world/trees';
 import { Hud, loading } from './ui/hud';
 
 registerSW({ immediate: true });
@@ -74,7 +75,8 @@ async function main() {
     hud.hideInspect();
     terrain = generateTerrain(seed);
     loading.show('Painting the countryside…');
-    world = await WorldView.build(terrain, (p) => loading.progress(p));
+    const trees = placeTrees(terrain);
+    world = await WorldView.build(terrain, trees, (p) => loading.progress(p));
     app.stage.addChild(world.root);
     camera.worldW = world.widthPx;
     camera.worldH = world.heightPx;
@@ -121,8 +123,13 @@ async function main() {
     const dt = Math.min(0.05, t.deltaMS / 1000);
     camera.update(dt);
     if (world) {
-      world.update(dt);
       const s = camera.scale;
+      world.update(dt, {
+        x: camera.x - app.screen.width / (2 * s),
+        y: camera.y - app.screen.height / (2 * s),
+        w: app.screen.width / s,
+        h: app.screen.height / s,
+      });
       world.root.scale.set(s);
       world.root.position.set(
         Math.round(app.screen.width / 2 - camera.x * s),
@@ -134,7 +141,7 @@ async function main() {
   await loadLand(storedSeed() ?? randomSeed());
 
   // Expose a tiny hook for automated screenshot tests.
-  (window as unknown as { __overseer: object }).__overseer = { camera, ready: true };
+  (window as unknown as { __overseer: object }).__overseer = { camera, get terrain() { return terrain; }, ready: true };
 }
 
 main().catch((err) => {

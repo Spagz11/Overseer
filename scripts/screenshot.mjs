@@ -40,6 +40,25 @@ await page.touchscreen.tap(vp.width / 2, vp.height / 2);
 await page.waitForTimeout(400);
 await page.screenshot({ path: `${outDir}/4-inspect.png` });
 
+// Close-ups of a forest edge and the river nearest the start.
+const spots = await page.evaluate(() => {
+  const t = window.__overseer.terrain;
+  let forest = null, river = null, bf = 1e9, br = 1e9;
+  for (let y = 0; y < t.size; y++) for (let x = 0; x < t.size; x++) {
+    const i = y * t.size + x;
+    const d = Math.hypot(x - t.start.x, y - t.start.y);
+    if (t.forest[i] > 0.45 && t.forest[i] < 0.6 && d < bf) { bf = d; forest = { x, y }; }
+    if (t.riverDist[i] < t.riverHalfWidth[i] + 1 && t.riverDist[i] > t.riverHalfWidth[i] - 1 && d < br) { br = d; river = { x, y }; }
+  }
+  return { forest, river };
+});
+for (const [name, spot, scale] of [['5-forest', spots.forest, 2], ['6-river', spots.river, 1.6], ['7-forest-mid', spots.forest, 0.9]]) {
+  if (!spot) continue;
+  await page.evaluate(([s, sc]) => { const c = window.__overseer.camera; c.stop(); c.setScale(sc); c.centerOn(s.x * 16, s.y * 16); }, [spot, scale]);
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: `${outDir}/${name}.png` });
+}
+
 await browser.close();
 server.kill();
 if (errors.length) {
