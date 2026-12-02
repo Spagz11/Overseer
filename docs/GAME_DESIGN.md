@@ -4,142 +4,199 @@
 
 ## 1. Pitch
 
-You are not a character. You are the unseen **Overseer** — part ruler, part god —
-watching over a small band of settlers on an untouched landscape. You plan where
-they build and what they work on, and you can reach down with divine power to
-bless, punish, reshape land, or change the weather. Over generations the
-population grows, specializes, and advances through eras — from a camp of
-foragers to a thriving town.
+You are the **Overseer**: an unseen guiding hand over a medieval population. You
+are not a character, a lord, or a god. The people never know you exist. You decide
+where they settle, what they build, what they work on, and when they take up arms.
+They live their own lives inside the plans you set.
 
-Inspirations: *Manor Lords* (organic settlement growth, realistic villagers,
-resource chains), *Black & White* / *Populous* (god powers, belief), *Banished*
-(survival pressure, generations).
+Starting from a handful of families with an ox cart in a forest clearing, the
+settlement grows through generations into a fortified town. It survives harsh
+winters, poor harvests, disease, bandits, and the occasional war with
+neighbouring realms.
 
-**Platform:** iPhone only, portrait-free **landscape** play, touch-first.
+**Endless.** There is no win screen. You play until the settlement falls, or forever.
+
+Inspirations: *Manor Lords* (look, organic growth, villager realism, levies and
+battles), *Banished* (survival pressure, generations), *Kingdoms and Castles*
+(readable top-down town on a small screen).
+
+**Platform:** iPhone only, **landscape**, touch-first.
 
 ## 2. Design pillars
 
-1. **Indirect control.** You never move a single villager by hand. You set
-   intentions (zones, buildings, priorities, miracles); the people act on their own.
-2. **A living population.** Every villager is simulated: age, needs, job, family,
-   mood, faith. The town feels alive when you zoom in.
-3. **Organic growth.** Roads and plots follow terrain. Towns look hand-grown, not grid-stamped.
-4. **Power has a cost.** Miracles spend **Faith**, which the people generate only if
-   they believe in you. Abuse fear and they obey but stop thriving. Neglect them
-   and belief fades.
-5. **Built for the phone.** Short sessions, one-thumb friendly, readable at small
-   size, pauses cleanly, saves constantly.
+1. **Invisible hand.** You give intentions (zones, buildings, jobs, policies, army
+   orders), never direct commands to one villager. The people do the rest.
+2. **Survival first.** Food, firewood, shelter and health are a constant concern.
+   Winter is a real threat.
+3. **A living population.** Every villager is simulated: age, family, needs, job,
+   skills, mood. Zoom in and you can watch individual lives.
+4. **Organic growth.** Roads and plots follow terrain. Towns look hand-grown, not
+   grid-stamped.
+5. **War is rare but serious.** Peace is the norm. When war comes, the farmers and
+   craftsmen are the ones who fight and die, and the economy feels it.
+6. **Built for the phone.** Short sessions, readable at small size, pauses cleanly,
+   saves constantly.
 
 ## 3. Core loop
 
 ```
-Observe the town  →  Plan (zone / build / assign)  →  Villagers gather, haul, build
-       ↑                                                        ↓
-  Faith & events  ←  Population grows, needs rise, eras unlock  ←  Resources accumulate
+Observe  →  Plan (zone / build / assign / set policy)  →  Villagers gather, haul, build
+   ↑                                                              ↓
+Threats (winter, famine, disease, raids, war)  ←  Population grows, needs rise, settlement develops
 ```
 
-Moment to moment: pan around, check needs, place a building, nudge priorities,
-spend Faith on a miracle when things go wrong (drought, fire, raid, disease).
+## 4. Your tools as Overseer
 
-## 4. The Overseer's two hands
+- **Zones:** draw housing plots, farm fields, pasture, logging or protected woodland.
+- **Buildings:** place from a radial menu. Villagers build them with real materials
+  hauled to the site.
+- **Roads:** drag a path. Villagers also wear their own dirt tracks over time.
+- **Work priorities:** assign families to workplaces and set job priorities
+  (food / construction / materials / military).
+- **Policies (as the town develops):** rationing, taxes/tithes, festivals,
+  conscription levels, trade rules.
+- **Military orders:** raise levies, form units, place units, set formation and
+  stance, attack, retreat.
 
-### Ruler hand (planning) — free, but slow to take effect
-- **Zones:** draw areas for housing, farmland, pasture, woodland (protected/logging).
-- **Buildings:** place from a radial menu; villagers construct them using real materials.
-- **Roads:** drag a path; villagers also wear their own dirt paths over time.
-- **Priorities:** sliders for job focus (food / building / materials / faith).
-- **Laws/edicts (later eras):** rationing, tithes, festivals, conscription.
-
-### Divine hand (miracles) — instant, costs Faith
-| Miracle | Effect | Notes |
-|---|---|---|
-| Rain | Ends drought, boosts crops | Too much → floods |
-| Blessing | Raises mood/productivity in an area | |
-| Heal | Cures sickness in an area | |
-| Terraform | Raise/lower/flatten land, create water | Expensive |
-| Smite | Lightning strike — destroys, terrifies | Increases **Fear**, lowers **Love** |
-| Fertility | Boost births / crop growth | |
-| Omen | Reveals fog of war / warns of disasters | |
-
-**Belief model:** Faith is generated from shrines and worship. Two axes —
-**Love** and **Fear** — shape how villagers react. Loved gods get willing workers
-and growth bonuses. Feared gods get obedience and fewer crimes, but lower happiness.
+No miracles and no faith system. Everything happens through ordinary means.
 
 ## 5. Population simulation
 
-Each villager (target: up to ~300–500 on screen on iPhone) has:
-- **Age** (child → adult → elder → death), **sex**, **family/household**
-- **Needs:** food, shelter/warmth, water, rest, social, faith
-- **Job & skill** (skills improve with practice and are passed to apprentices)
-- **Mood**, **health**, **belief (love/fear)**
-- **Traits** (later): lazy, devout, brave, curious…
+Each villager (target: ~300–500 simulated on iPhone) has:
+- **Age** (child → adult → elder → death), **sex**, **household**
+- **Needs:** food (variety matters), water, warmth/firewood, shelter, rest,
+  clothing, social life, safety
+- **Job & skills** (improve with practice and pass to apprentices)
+- **Mood**, **health**, **loyalty** (to the settlement; low loyalty → emigration or unrest)
+- **Military:** equipment owned, training level, wounds
+- **Traits** (later): hardworking, lazy, brave, cowardly…
 
-Growth: households form when there is free housing and food surplus. Children
-grow up and take jobs. Migrants arrive if the town is attractive.
+Growth: new households form when there is free housing and a food surplus.
+Children grow up and take jobs. Migrants arrive when the town is attractive.
+They leave when it is miserable.
 
-## 6. Resources & production chains (initial)
+## 6. Resources & production chains
 
 | Tier | Resources | Source |
 |---|---|---|
-| Raw | Wood, Stone, Berries, Game, Fish, Water, Clay | Forest, quarry, wild, rivers |
-| Farmed | Grain, Vegetables, Livestock, Wool | Fields, pastures |
-| Processed | Planks, Flour→Bread, Bricks, Cloth, Tools | Sawpit, mill, bakery, kiln, weaver, smithy |
-| Spiritual | Faith | Shrine → Temple → Cathedral |
+| Raw | Timber, Firewood, Stone, Clay, Iron ore, Berries, Game, Fish, Water | Forest, quarry, mine, wild, rivers |
+| Farmed | Grain, Vegetables, Flax, Livestock, Wool, Hides, Honey | Fields, pastures, apiaries |
+| Processed | Planks, Flour→Bread, Bricks, Linen/Cloth, Leather, Iron, Tools, Ale | Sawpit, mill, bakery, kiln, weaver, tannery, smelter, smithy, brewery |
+| Military | Spears, Shields, Bows/Arrows, Helmets, Gambesons, Mail, Swords | Armourer, fletcher, weaponsmith |
 
-Everything is physically hauled — stockpiles and storehouses matter, and distance matters.
+Everything is hauled on foot or by ox cart. Storage and distance matter.
+Trade with travelling merchants can fill gaps (sell surplus, buy what you lack).
 
-## 7. Eras (evolution)
+## 7. Development stages (endless progression)
 
-1. **Wanderers** — camp, foraging, hunting, the first shrine. Learn to trust the Overseer.
-2. **Settlement** — huts, farming, woodcutting, basic storage.
-3. **Village** — trades, stone, markets, families multiply.
-4. **Town** — walls, guilds, temples, trade caravans, laws.
-5. *(stretch)* **City** — districts, festivals, wonders.
+1. **Camp** — carts and tents, foraging, the first log houses.
+2. **Hamlet** — farming, woodcutting, storehouse, granary.
+3. **Village** — crafts, market, church/meeting hall (social, not religious mechanics), a palisade.
+4. **Town** — stone buildings, guilds, walls, garrison.
+5. **Endless** — keep growing, expand into neighbouring regions, upgrade defences,
+   and handle bigger threats as the settlement gets richer and more tempting to raid.
 
-Era advance requires population + key buildings + Faith threshold.
+Stage upgrades need a minimum population, key buildings and wealth. They unlock new
+buildings and policies.
 
-## 8. Threats & events
+## 8. Combat & army
 
-Seasons (winter food/firewood pressure), drought, flood, fire, disease, wolves,
-bandit raids (later), crop blight, internal unrest if Fear is too high or needs are unmet.
-Each threat should be answerable by **either** planning (prevention) **or** a
-miracle (cure) — a core tension between the two hands.
+**Philosophy:** survival-oriented. Most years are peaceful. Conflict comes as
+rare but dangerous events. Fighting costs lives, labour and equipment, so avoiding
+or ending wars quickly is usually wise.
 
-## 9. World
+### Army composition
+- **Levies:** ordinary villagers called up from their jobs. Their quality depends
+  on the equipment in storage and their training. While they fight, their jobs sit
+  empty (fields go unharvested, smithies go cold).
+- **Militia / Garrison (later):** a small group of full-time soldiers paid in coin
+  and food. Better trained, but they don't produce goods.
+- **Mercenaries (later):** hired for coin when desperate. Reliable while paid.
 
-- Procedurally generated map from a seed: terrain height, rivers, forests,
-  fertile soil, stone/clay deposits.
-- Fog of war revealed as the town expands (or by the Omen miracle).
-- Day/night cycle and four seasons with visible change (snow, autumn colors).
+### Unit types (initial)
+Spearmen, Archers, Shield/Infantry, *(later)* Crossbowmen, Light cavalry.
 
-## 10. Phone UX
+### Battle model (real-time, phone-friendly)
+- Units are blocks of soldiers (~10–30 each), shown as many small figures.
+- Tap a unit, then tap the ground to move it. Drag to set facing. Buttons set
+  formation (tight/loose), stance (hold/advance/skirmish) and retreat.
+- Morale, fatigue, flanking, terrain (hills, forests, rivers), and ranged vs. shield matter.
+- Pause / slow-mo during battles for phone-sized decision making.
+- Wounded villagers return home to recover. The dead are mourned, and their households suffer.
+
+### Threats and wars
+| Threat | Frequency | Notes |
+|---|---|---|
+| Wolves / bears | Common, small | Hunters or a few levies |
+| Bandit raids | Occasional | Grow with your wealth; target storehouses and outlying farms |
+| Rival lord war | Rare (every few years) | Declared over borders/resources; ends by battle, siege or negotiated peace |
+| Rebellion | Rare, self-inflicted | If loyalty collapses |
+
+Defences: watchtowers (early warning), palisade → stone walls, gates, a garrison.
+
+### Map & regions
+The world is split into **regions**. You start in one and can later settle or
+claim neighbouring regions (each with different resources). Rival realms hold
+other regions. Wars are fought over these.
+
+## 9. World & look
+
+- **Setting:** late-medieval Central Europe. Rolling hills, dense mixed forests,
+  meadows, rivers, mud tracks, timber-framed houses, thatch and shingle roofs.
+- **Visual target:** capture the *mood* of Manor Lords in a lightweight 2D form.
+  Muted, natural, earthy palette. Soft sunlight with long shadows. Morning mist.
+  Grass that shifts with the wind. Snow-covered winters and golden autumns.
+- **Camera:** top-down tilted to a **three-quarter (2.5D) view** that you can zoom
+  from a regional overview down to individual villagers.
+- Procedurally generated regions from a seed: terrain height, rivers, forests,
+  fertile soil, stone/clay/iron deposits, wildlife.
+- Day/night cycle, four seasons, weather (rain, fog, snow, storms).
+
+See §13 for art style options.
+
+## 10. Survival & events
+
+Seasons drive everything. Winter needs stockpiled food and firewood, and crops fail
+in drought. Other events: disease outbreaks (water and hygiene help), fire (wooden
+towns burn, so add wells and spacing), poor harvests, harsh winters, wandering
+migrants, merchant visits. Each threat should be preventable through good planning.
+
+## 11. Phone UX
 
 - **Landscape**, full-screen web app on the Home Screen.
 - **Gestures:** 1-finger drag = pan, pinch = zoom, tap = select/inspect,
-  long-press = context radial menu, two-finger rotate = *(maybe)*.
-- **Thumb zones:** build menu bottom-right, miracles bottom-left, time controls top.
-- **Speed:** pause / 1× / 2× / 4×.
-- **Autosave** on every app background + every in-game day. Multiple save slots.
-- Haptics are limited on iOS web, so visual and audio feedback carry the response instead.
-- Must respect the iPhone notch/Dynamic Island and home-bar safe areas.
+  long-press = context radial menu.
+- **Thumb zones:** build menu bottom-right, army/policy menu bottom-left,
+  time controls and resources top.
+- **Speed:** pause / 1× / 2× / 4×. Auto-pause on important events (raid spotted,
+  war declared, starvation).
+- **Autosave** when the app goes to the background and once per in-game day. Multiple save slots.
+- Respect the iPhone notch/Dynamic Island and home-bar safe areas.
 
-## 11. Scope: first playable (MVP)
+## 12. Scope: first playable (MVP)
 
-Goal: a small, satisfying loop, playable on the phone.
-- Generated map (one biome), pan/zoom
-- 10–20 villagers with needs: food, shelter, rest
-- Resources: wood, stone, berries, grain
-- Buildings: hut, storehouse, woodcutter, gatherer, farm field, shrine
-- Faith + 2 miracles (Rain, Blessing)
-- Seasons (summer/winter), births and deaths
+- One generated region, pan/zoom, seasons (summer → winter)
+- 10–20 starting villagers with needs: food, firewood, shelter
+- Resources: timber, firewood, stone, berries, grain
+- Buildings: log house, storehouse, woodcutter, firewood splitter, forager, farm field
+- Births, ageing, deaths, migration
+- **Combat MVP:** wolf attacks + one bandit raid event; raise levies with spears;
+  simple move/attack/retreat
 - Save/load
 
-Everything else waits until the MVP is fun.
+Armies of rival lords, regions, trade and walls come after the MVP is fun.
 
-## 12. Open questions
+## 13. Open questions
 
-- Final name?
-- Combat at all, or purely survival + disasters?
-- Is there a "win" state, or only endless sandbox + era milestones?
-- Art direction: painterly vs. clean flat vs. pixel art?
-- Sound/music: needed for MVP?
+- **Name?** ("Overseer" is a placeholder.)
+- **Art style** — options for a Manor Lords–like mood in 2D:
+  1. *Painterly 2.5D (recommended)*: soft hand-painted look, muted colours, lighting
+     and shadow effects. Closest to the Manor Lords feel.
+  2. *Low-poly 3D rendered in the browser*: a real tilted 3D camera. Closer to the
+     look, but heavier on the phone and riskier.
+  3. *Stylized flat/minimal*: clean and very readable, but far from Manor Lords.
+  Art source is undecided: procedurally drawn by code, free (CC0) asset packs, or
+  custom/AI-generated art that you provide.
+- **Subtle unseen influence?** Should the Overseer have any hidden nudges (e.g.
+  inspiring a villager, small weather luck), or stay purely a planner? Default: purely a planner.
+- Sound/music for the MVP?

@@ -17,7 +17,7 @@ Why not a native iOS app: that needs a Mac with Xcode, an Apple Developer accoun
 |---|---|---|
 | Language | **TypeScript** | Safer for a large simulation codebase |
 | Build tool | **Vite** | Fast dev server, simple static output |
-| Rendering | **PixiJS v8** (WebGL) | Fast 2D sprites on mobile Safari, thousands of objects |
+| Rendering | **PixiJS v8** (WebGL) | Fast 2D sprites on mobile Safari, thousands of objects; custom shaders for lighting, shadows, mist, wind and seasonal tint to get a Manor Lords-like mood |
 | Simulation | Plain TS, data-oriented (ECS-style) | Deterministic, testable, separate from rendering |
 | Off-main-thread | **Web Worker** for the sim (when needed) | Keeps touch input and rendering smooth |
 | Map generation | `simplex-noise` + seeded RNG | Reproducible worlds from a seed |
@@ -35,7 +35,8 @@ src/
     world/           terrain gen, tiles, resources
     agents/          villagers: needs, jobs, pathfinding
     economy/         stockpiles, production chains, hauling
-    divine/          faith, love/fear, miracles
+    military/        levies, units, formations, morale, battles
+    events/          raids, wars, disasters, migrants, merchants
     time/            ticks, day/night, seasons, eras
   render/            PixiJS views reading sim state
   input/             touch gestures: pan, pinch, tap, long-press
@@ -76,6 +77,9 @@ fixed ticks and can be tested headless. Rendering only reads from it.
 2. **World** — seeded terrain, forests, water, rendered as tiles
 3. **People** — villagers spawn, wander, basic needs, pathfinding
 4. **Economy** — gather → haul → store; build huts & storehouse
-5. **Divine** — Faith, shrine, Rain + Blessing miracles
-6. **Time** — seasons, births/deaths, save/load → **MVP playable**
-7. Iterate: more chains, eras, events, art pass, sound
+5. **Time & survival** — seasons, winter firewood/food, births/deaths, migration
+6. **Combat MVP** — wolves + bandit raid, raise levies, move/attack/retreat; save/load → **MVP playable**
+7. Iterate: art/lighting pass, regions, rival lords & wars, walls, trade, more chains, sound
+
+Note: the art-style decision (painterly 2.5D vs. low-poly 3D) must be made before milestone 2.
+If low-poly 3D is chosen, PixiJS is replaced with **Three.js**; the `sim/` layer is unaffected.

@@ -1,8 +1,8 @@
 # Overseer (working title)
 
-A god-game / settlement builder for iPhone. You are an unseen overseer who
-plans, guides, and performs miracles for a growing population that builds,
-gathers, and evolves through eras.
+A medieval survival settlement builder for iPhone. You are an unseen overseer,
+never known to the people, who plans and guides a growing population as it
+builds, gathers, survives, and sometimes goes to war. Endless play.
 
 - 📜 Design: [docs/GAME_DESIGN.md](docs/GAME_DESIGN.md)
 - 🛠️ Tech plan: [docs/TECH_PLAN.md](docs/TECH_PLAN.md)
