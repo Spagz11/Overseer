@@ -83,3 +83,20 @@ fixed ticks and can be tested headless. Rendering only reads from it.
 
 Art style is decided: painterly 2.5D with PixiJS (see ART_DIRECTION.md). If it is
 ever switched to 3D, only `render/` is replaced (e.g. with Three.js); `sim/` is unaffected.
+
+
+## 2D vs tilted 3D (under evaluation)
+
+Two playable views share the same simulation (`src/sim/` is renderer-independent):
+
+| | 2D painterly (`/`) | Tilted 3D (`/3d.html`) |
+|---|---|---|
+| Renderer | PixiJS v8 | Three.js r187 (WebGL2) |
+| Look | Painted aerial map | Real terrain relief, sun shadows, haze, rotating camera |
+| Felling / hauling | Hard to read top-down | Natural: trees fall on a hinge, logs dragged by rope |
+| Construction stages | Needs many sprites | Assembled from parts per stage |
+| Phone cost | Light | Heavier: LOD trees, shadows only near camera (~0.6–2M triangles) |
+| Art pipeline | Painted sprites (procedural/AI) | Procedural meshes now; CC0 models later (e.g. Quaternius, Poly Haven) |
+
+3D performance measures: per-chunk instanced trees, near/far tree LOD, only near trees cast
+shadows, shadow box follows the camera, fog limits draw distance, camera stays above canopy.

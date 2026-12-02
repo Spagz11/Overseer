@@ -6,7 +6,11 @@ const base = process.env.BASE_PATH ?? '/Overseer/';
 
 export default defineConfig({
   base,
-  build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
+  build: {
+    target: 'es2022',
+    chunkSizeWarningLimit: 1500,
+    rollupOptions: { input: { main: 'index.html', three: '3d.html' } },
+  },
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',

@@ -94,6 +94,37 @@ They leave when it is miserable.
 | Military | Spears, Shields, Bows/Arrows, Helmets, Gambesons, Mail, Swords | Armourer, fletcher, weaponsmith |
 
 Everything is hauled on foot or by ox cart. Storage and distance matter.
+
+### 6a. Visible logistics (core rule)
+
+**Nothing teleports.** Every unit of every resource exists as a physical object in the
+world, and you can watch it travel from source → workshop → use:
+
+1. **Harvest** is animated at the source (a tree is chopped, shudders, falls and is limbed).
+2. **Transport** matches the good: logs are dragged by rope (later by ox), planks carried on
+   the shoulder, stone in arms or on a barrow, grain in sacks, berries in baskets.
+3. **Destination** is chosen by need: a construction site waiting for it first, then a
+   workshop that consumes it, then storage.
+4. **Craftsmen** visibly convert goods at their workplace (sawyer saws logs into planks
+   on a trestle; outputs pile up until hauled away).
+5. **Construction** consumes delivered piles stage by stage: staked outline → stone
+   footing → timber posts → beams → wattle-and-daub walls → rafters → thatch.
+
+| Resource | Harvest animation | Moved as | Typical next step |
+|---|---|---|---|
+| Timber | Fell, watch fall, limb | Dragged log | Construction site, saw pit, log yard |
+| Planks | Sawn at the saw pit | Shoulder load | Construction site, storehouse |
+| Firewood | Split at the woodshed | Armful | Houses (winter heating), storehouse |
+| Stone | Quarried with pick and wedge | Arms / barrow / ox cart | Footings, walls, mason |
+| Clay | Dug at the riverbank | Basket | Kiln → bricks / pottery |
+| Grain | Reaped with sickles, sheaves stooked | Sacks / cart | Granary → mill → bakery |
+| Berries / herbs | Picked into baskets | Basket | Storehouse / market |
+| Game | Hunter carries carcass | Shoulder | Butcher → meat + hides → tanner |
+| Fish | Nets / lines from the bank | Basket | Smokehouse / market |
+| Iron ore | Mined | Cart | Smelter → smithy → tools / weapons |
+
+Implemented so far: the full timber → planks → construction chain (see `src/sim/settlement.ts`).
+The other chains use the same item, reservation and hauling system.
 Trade with travelling merchants can fill gaps (sell surplus, buy what you lack).
 
 ## 7. Development stages (endless progression)
@@ -202,6 +233,8 @@ Armies of rival lords, regions, trade and walls come after the MVP is fun.
 - **Art sources:** free CC0/CC-BY packs, procedural generation, and AI art made
   by the owner from prompts written for them.
 - **Tone:** realistic and long-form, not arcade.
+- **Visible logistics:** every resource is physically harvested, moved and used (§6a).
+- **View:** a tilted 3D camera is being evaluated against the 2D view (see TECH_PLAN.md).
 
 ## 14. Open questions
 

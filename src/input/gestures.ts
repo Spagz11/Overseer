@@ -5,6 +5,8 @@
 export interface GestureHandlers {
   onPan(dx: number, dy: number): void;
   onZoom(factor: number, cx: number, cy: number): void;
+  /** Two-finger twist, radians (optional). */
+  onRotate?(dAngle: number): void;
   onFling(vx: number, vy: number): void;
   onTouchStart(): void;
   onTap(x: number, y: number): void;
@@ -24,6 +26,7 @@ export function attachGestures(el: HTMLElement, h: GestureHandlers): () => void 
   let multi = false;
   let pinchDist = 0;
   let pinchMid = { x: 0, y: 0 };
+  let pinchAngle = 0;
   let longTimer: number | undefined;
   // Recent samples for fling velocity.
   let samples: { x: number; y: number; t: number }[] = [];
@@ -35,7 +38,11 @@ export function attachGestures(el: HTMLElement, h: GestureHandlers): () => void 
 
   const pinchState = () => {
     const [a, b] = [...pointers.values()];
-    return { dist: Math.hypot(a.x - b.x, a.y - b.y), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+    return {
+      dist: Math.hypot(a.x - b.x, a.y - b.y),
+      mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
+      angle: Math.atan2(b.y - a.y, b.x - a.x),
+    };
   };
 
   const down = (e: PointerEvent) => {
@@ -60,6 +67,7 @@ export function attachGestures(el: HTMLElement, h: GestureHandlers): () => void 
       const s = pinchState();
       pinchDist = s.dist;
       pinchMid = s.mid;
+      pinchAngle = s.angle;
     }
   };
 
@@ -75,8 +83,13 @@ export function attachGestures(el: HTMLElement, h: GestureHandlers): () => void 
       const s = pinchState();
       if (pinchDist > 0) h.onZoom(s.dist / pinchDist, s.mid.x, s.mid.y);
       h.onPan(s.mid.x - pinchMid.x, s.mid.y - pinchMid.y);
+      let da = s.angle - pinchAngle;
+      if (da > Math.PI) da -= Math.PI * 2;
+      if (da < -Math.PI) da += Math.PI * 2;
+      h.onRotate?.(da);
       pinchDist = s.dist;
       pinchMid = s.mid;
+      pinchAngle = s.angle;
       return;
     }
 

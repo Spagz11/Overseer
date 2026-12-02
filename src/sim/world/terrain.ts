@@ -178,3 +178,30 @@ export function tileKind(t: Terrain, x: number, y: number): TileKind {
 export function elevationMetres(t: Terrain, x: number, y: number): number {
   return Math.max(0, (t.height[y * t.size + x] - WATER_LEVEL) * 80);
 }
+
+/** Bilinear sample of a per-tile field at fractional tile coordinates. */
+export function sampleField(t: Terrain, field: Float32Array, x: number, y: number): number {
+  const size = t.size;
+  x -= 0.5;
+  y -= 0.5;
+  const x0 = Math.max(0, Math.min(size - 1, Math.floor(x)));
+  const y0 = Math.max(0, Math.min(size - 1, Math.floor(y)));
+  const x1 = Math.min(size - 1, x0 + 1);
+  const y1 = Math.min(size - 1, y0 + 1);
+  const tx = Math.min(1, Math.max(0, x - x0));
+  const ty = Math.min(1, Math.max(0, y - y0));
+  const a = field[y0 * size + x0] + (field[y0 * size + x1] - field[y0 * size + x0]) * tx;
+  const b = field[y1 * size + x0] + (field[y1 * size + x1] - field[y1 * size + x0]) * tx;
+  return a + (b - a) * ty;
+}
+
+/** Ground elevation in tile units (1 tile ≈ 4 m) for 3D: river carved below the bank. */
+export function groundHeight(t: Terrain, x: number, y: number): number {
+  const h = (sampleField(t, t.height, x, y) - WATER_LEVEL) * 20;
+  const ws = sampleField(t, t.riverDist, x, y) - sampleField(t, t.riverHalfWidth, x, y);
+  const carve = ws < 0.6 ? Math.min(1, (0.6 - ws) / 1.4) : 0;
+  return h - carve * carve * (3 - 2 * carve) * 0.9;
+}
+
+/** Height of the river surface in tile units. */
+export const RIVER_SURFACE = (-0.04 * 20) - 0.18;

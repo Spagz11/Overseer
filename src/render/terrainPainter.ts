@@ -96,8 +96,10 @@ function bil(field: Float32Array, size: number, x: number, y: number): number {
 
 export interface PaintContext {
   terrain: Terrain;
+  /** Bake hillshade and tree shadows (2D). The 3D view lights the ground itself. */
+  lit: boolean;
   trees: Tree[];
-  atlas: TreeAtlas;
+  atlas: TreeAtlas | null;
   /** Trees bucketed by chunk index for fast lookup. */
   treesByChunk: Map<number, Tree[]>;
   waterSigned: Float32Array;
@@ -113,7 +115,7 @@ export function chunkKey(cx: number, cy: number) {
   return cy * 1024 + cx;
 }
 
-export function createPaintContext(terrain: Terrain, trees: Tree[], atlas: TreeAtlas): PaintContext {
+export function createPaintContext(terrain: Terrain, trees: Tree[], atlas: TreeAtlas | null, lit = true): PaintContext {
   const { size, height, riverDist, riverHalfWidth, seed } = terrain;
   const n = size * size;
   const waterSigned = new Float32Array(n);
@@ -136,6 +138,7 @@ export function createPaintContext(terrain: Terrain, trees: Tree[], atlas: TreeA
   }
   return {
     terrain,
+    lit,
     trees,
     atlas,
     treesByChunk,
@@ -214,12 +217,12 @@ function landColor(pc: PaintContext, gx: number, gy: number, tx: number, ty: num
   const gyv = bil(pc.gradY, size, tx, ty) * RELIEF;
   const nl = Math.hypot(gxv, gyv, 1);
   const lam = (-gxv * LIGHT[0] - gyv * LIGHT[1] + LIGHT[2]) / nl;
-  const shade = 0.76 + lam * 0.42;
+  const shade = pc.lit ? 0.76 + lam * 0.42 : 1;
   r *= shade;
   g *= shade;
   b *= shade;
-  const warm = Math.max(0, lam - 0.55) * 36;
-  const cool = Math.max(0, 0.45 - lam) * 26;
+  const warm = pc.lit ? Math.max(0, lam - 0.55) * 36 : 0;
+  const cool = pc.lit ? Math.max(0, 0.45 - lam) * 26 : 0;
   r += warm - cool * 0.4;
   g += warm * 0.7 - cool * 0.1;
   b += cool * 0.6;
@@ -308,7 +311,7 @@ export function paintChunk(pc: PaintContext, cx: number, cy: number): HTMLCanvas
     }
   }
   ctx.putImageData(img, 0, 0);
-  paintTreeShadows(ctx, pc, cx, cy);
+  if (pc.lit && pc.atlas) paintTreeShadows(ctx, pc, cx, cy);
   return canvas;
 }
 
@@ -324,7 +327,7 @@ function paintTreeShadows(ctx: CanvasRenderingContext2D, pc: PaintContext, cx: n
       const list = pc.treesByChunk.get(chunkKey(cx + dx, cy + dy));
       if (!list) continue;
       for (const t of list) {
-        const v = variantFor(pc.atlas, t);
+        const v = variantFor(pc.atlas!, t);
         const s = t.size;
         const w = v.shadow.width * s;
         const r = CROWN_RADIUS[t.species] * s;

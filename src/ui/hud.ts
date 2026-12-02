@@ -16,6 +16,7 @@ export class Hud {
         <div class="hud-top-right">
           <button class="btn" data-act="centre" aria-label="Return to settlement">⌖</button>
           <button class="btn" data-act="newland">New land</button>
+          <a class="btn" href="./3d.html">3D</a>
         </div>
       </div>
       <div class="inspect hidden"></div>

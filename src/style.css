@@ -222,3 +222,16 @@ body {
     color: var(--accent);
   }
 }
+
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.btn.active {
+  background: var(--wood);
+  border-color: var(--accent);
+  color: var(--accent);
+}
